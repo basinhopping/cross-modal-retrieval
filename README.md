@@ -1,15 +1,15 @@
-# Cross-Modal Product Retrieval — ABO Dataset
+# Cross-Modal Product Retrieval - ABO Dataset
 
-**DATA 561 Final Project — Harrison Christophersen, Gonzaga University MSDS**
+**Harrison Christophersen, Gonzaga University MSDS**
 
-Given a text query or product image, retrieve the most relevant products from a catalog — without relying on structured metadata. Three progressively complex models are trained and compared on the [Amazon Berkeley Objects (ABO)](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) dataset.
+Given a text query or product image, retrieve the most relevant products from a catalog - without relying on structured metadata. Three progressively complex models are trained and compared on the [Amazon Berkeley Objects (ABO)](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) dataset.
 
 ## Models
 
 | # | Model | Image Encoder | Text Encoder | Loss | Explainability |
 |---|-------|--------------|-------------|------|----------------|
-| 1 | Custom Dual Encoder | CNN (from scratch) | Embedding + MLP | InfoNCE | — |
-| 2 | Fine-tuned CLIP | CLIP ViT-B/32 (frozen) | CLIP Text (frozen) | InfoNCE | — |
+| 1 | Custom Dual Encoder | CNN (from scratch) | Embedding + MLP | InfoNCE | - |
+| 2 | Fine-tuned CLIP | CLIP ViT-B/32 (frozen) | CLIP Text (frozen) | InfoNCE | - |
 | 3 | ViT + DistilBERT | ViT-B/16 (partial fine-tune) | DistilBERT (partial) | InfoNCE + Hard Neg | Attention Rollout, Grad-CAM |
 
 ## Project Structure
@@ -72,7 +72,7 @@ pip install -r requirements.txt
 bash scripts/download_abo.sh /path/to/abo
 ```
 
-Downloads the downscaled catalog images (max 256px, 3 GB) and product metadata (83 MB) from the public S3 bucket — no AWS credentials needed.
+Downloads the downscaled catalog images (max 256px, 3 GB) and product metadata (83 MB) from the public S3 bucket - no AWS credentials needed.
 
 ### 3. Preprocess
 
@@ -83,7 +83,7 @@ python scripts/preprocess.py \
     --min-samples-per-category 100
 ```
 
-Filters to the top ~20 product categories, joins images to metadata, and creates stratified 80/10/10 train/val/test splits.
+Filters to the top ~67 product categories, joins images to metadata, and creates stratified 80/10/10 train/val/test splits.
 
 ### 4. Train
 
@@ -121,8 +121,8 @@ Open `notebooks/04_comparison_analysis.ipynb` to generate presentation-ready fig
 ## Evaluation Metrics
 
 All models are evaluated on:
-- **Recall@1, @5, @10** — how often the correct product appears in the top-K retrieved results
-- **Median Rank** — median position of the correct match
+- **Recall@1, @5, @10** - how often the correct product appears in the top-K retrieved results
+- **Median Rank** - median position of the correct match
 - Both **text-to-image** and **image-to-image** retrieval directions
 
 ## Key Design Decisions
@@ -134,7 +134,7 @@ All models are evaluated on:
 
 ## Dataset
 
-[Amazon Berkeley Objects (ABO)](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) — CC BY 4.0
+[Amazon Berkeley Objects (ABO)](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) - CC BY 4.0
 
 > Collins et al., "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding," CVPR 2022.
 
