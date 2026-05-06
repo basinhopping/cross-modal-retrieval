@@ -1,0 +1,16 @@
+# Core (torch and torchvision are pre-installed on Colab — do NOT reinstall)
+# If running outside Colab, uncomment these:
+# torch>=2.1.0
+# torchvision>=0.16.0
+numpy>=1.24.0
+Pillow>=10.0.0
+PyYAML>=6.0
+tqdm>=4.65.0
+matplotlib>=3.7.0
+
+# HuggingFace (Models 2 & 3)
+transformers>=4.36.0
+
+# Utilities
+scikit-learn>=1.3.0
+pandas>=2.0.0

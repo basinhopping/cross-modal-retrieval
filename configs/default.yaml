@@ -1,0 +1,41 @@
+# Default hyperparameters for cross-modal retrieval training
+
+# --- Data ---
+data:
+  img_size: 224
+  max_text_len: 64
+  min_word_freq: 2
+  max_vocab_size: 10000
+  num_workers: 2
+
+# --- Model ---
+model:
+  embed_dim: 256              # Shared embedding space dimensionality
+  word_embed_dim: 128         # Word embedding dim (Model 1 only)
+  hidden_dim: 512             # MLP hidden dim (Model 1 only)
+  clip_unfreeze_layers: 0     # Model 2: top N CLIP layers to unfreeze (0 = projections only)
+  vit_freeze_layers: 8        # Model 3: bottom N ViT layers to freeze (of 12)
+  bert_freeze_layers: 4       # Model 3: bottom N DistilBERT layers to freeze (of 6)
+
+# --- Training ---
+training:
+  batch_size: 128
+  epochs: 30
+  lr: 3.0e-4                  # Model 1 default; Model 2 uses 1e-4, Model 3 uses 2e-4
+  weight_decay: 1.0e-4
+  warmup_epochs: 3
+  temperature: 0.07           # Initial InfoNCE temperature
+  learnable_temp: true
+  grad_clip: 1.0
+  hard_neg_weight: 0.5        # Model 3: weight for hard negative loss term
+
+# --- Evaluation ---
+eval:
+  k_values: [1, 5, 10]
+  eval_every: 1           # Evaluate every N epochs
+
+# --- Checkpointing ---
+checkpoint:
+  save_dir: checkpoints
+  save_best: true
+  metric: "text_to_image/R@5"  # Metric to track for best model
